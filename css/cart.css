@@ -52,8 +52,7 @@
   width: 76px;
   height: 76px;
   border-radius: 16px;
-  object-fit: cover;
-  background: var(--ground-deep);
+  font-size: 30px;
 }
 .line-title {
   margin: 0;
@@ -231,6 +230,7 @@
   .cart-thumb {
     width: 60px;
     height: 60px;
+    font-size: 24px;
   }
   .line-right {
     grid-column: 2;

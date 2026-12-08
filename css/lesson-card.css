@@ -1,9 +1,10 @@
-/* lesson-card.css - one card per lesson, with seats left as dots. */
+/* lesson-card.css - one card per lesson: icon, name, price, stars, seats. */
 
 .lesson {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 14px;
+  padding: 20px;
   border-radius: var(--r-card);
   background: var(--card);
   box-shadow: var(--shadow-1);
@@ -14,54 +15,88 @@
   box-shadow: var(--shadow-2);
 }
 
-.lesson-art {
-  width: 100%;
-  height: auto; /* let aspect-ratio win over the height="360" attribute */
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--ground-deep);
+/* Icon, subject + place, and price in one row */
+.lesson-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
 }
-
-.lesson-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px 20px 20px;
-}
-
-.lesson-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+.lesson-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: var(--tint-bg, var(--ground));
+  color: var(--tint-fg, var(--ink));
 }
 .lesson-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+.lesson-place,
+.lesson-teacher {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.lesson-place i,
+.lesson-teacher i {
+  margin-right: 7px;
+  color: var(--ink-faint);
+}
+.lesson-teacher {
+  margin: 0;
+}
+/* Stars on the left, price on the right */
+.lesson-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 .price {
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.meta {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
+/* Each subject gets its own soft colour */
+.subject-maths    { --tint-bg: #dce8ff; --tint-fg: #2e4bb8; }
+.subject-english  { --tint-bg: #ffe3d6; --tint-fg: #b4441c; }
+.subject-science  { --tint-bg: #d9f4e8; --tint-fg: #1d7a52; }
+.subject-music    { --tint-bg: #efe2ff; --tint-fg: #5b2db0; }
+.subject-art      { --tint-bg: #ffe9c7; --tint-fg: #a65e00; }
+.subject-coding   { --tint-bg: #ddf1f7; --tint-fg: #0e6a86; }
+.subject-chess    { --tint-bg: #ece7e1; --tint-fg: #4a3d30; }
+.subject-drama    { --tint-bg: #ffdde6; --tint-fg: #a3214a; }
+.subject-spanish  { --tint-bg: #fff1c2; --tint-fg: #8a5d00; }
+.subject-robotics { --tint-bg: #e2e8f0; --tint-fg: #33475e; }
+.subject-dance    { --tint-bg: #ffe0f4; --tint-fg: #93276f; }
+.subject-swimming { --tint-bg: #d6f0ff; --tint-fg: #0b5c8e; }
+
+/* Star rating */
+.rating {
+  display: flex;
+  align-items: center;
   gap: 3px;
-  color: var(--ink-soft);
   font-size: 15px;
+  color: #e59a0c;
 }
-.meta i {
-  width: 18px;
-  margin-right: 7px;
-  text-align: center;
-  color: var(--ink-faint);
+.rating .fa-regular {
+  color: #e0c9a6;
+}
+.rating-num {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Seats left: green when plenty, orange when 1-2, grey when full */
@@ -117,15 +152,19 @@
 .skeleton {
   pointer-events: none;
 }
-.skeleton .lesson-art,
 .skeleton .bar {
+  height: 14px;
+  border-radius: 7px;
   background: linear-gradient(90deg, #f6e9dd 0%, #fbf3ec 50%, #f6e9dd 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
-.skeleton .bar {
-  height: 14px;
-  border-radius: 7px;
+.skeleton .lesson-icon.bar {
+  height: 56px;
+  border-radius: 16px;
+}
+.skeleton .bar.tall {
+  height: 46px;
 }
 @keyframes shimmer {
   to {
@@ -133,9 +172,8 @@
   }
 }
 
-/* Phones: a shorter picture so more of each card fits on screen */
 @media (max-width: 640px) {
-  .lesson-art {
-    aspect-ratio: 16 / 9;
+  .lesson {
+    padding: 18px;
   }
 }
