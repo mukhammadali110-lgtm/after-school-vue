@@ -166,7 +166,7 @@ createApp({
     },
 
     seatsLabel(lesson) {
-      if (lesson.space === 0) return 'Fully booked'
+      if (lesson.space === 0) return 'No spaces left'
       return lesson.space === 1 ? '1 space left' : lesson.space + ' spaces left'
     },
 

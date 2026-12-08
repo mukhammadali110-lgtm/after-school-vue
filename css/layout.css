@@ -133,7 +133,7 @@ main {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search input::placeholder {
-  color: #8f8173;
+  color: #776a5d;
 }
 .search input:focus {
   outline: none;
@@ -325,14 +325,9 @@ main {
   text-align: center;
 }
 .notice-icon {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 14px;
-  border-radius: 18px;
-  background: var(--ground);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1;
   color: var(--ink-faint);
 }
 .notice h2 {

@@ -16,6 +16,7 @@
 
 .lesson-art {
   width: 100%;
+  height: auto; /* let aspect-ratio win over the height="360" attribute */
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--ground-deep);
@@ -129,5 +130,12 @@
 @keyframes shimmer {
   to {
     background-position: -200% 0;
+  }
+}
+
+/* Phones: a shorter picture so more of each card fits on screen */
+@media (max-width: 640px) {
+  .lesson-art {
+    aspect-ratio: 16 / 9;
   }
 }
