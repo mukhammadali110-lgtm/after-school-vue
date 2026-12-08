@@ -185,7 +185,7 @@ createApp({
     },
 
     formatPrice(value) {
-      return '£' + value.toLocaleString('en-GB')
+      return 'AED ' + value.toLocaleString('en-US')
     },
 
     // GET the lessons and teachers when the page opens

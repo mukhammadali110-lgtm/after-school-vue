@@ -26,7 +26,7 @@
         <div class="topbar-inner">
           <button class="brand" type="button" @click="page === 'cart' && toggleCart()" aria-label="Afterbell, lessons">
             <span class="brand-mark"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
-            <span>Afterbell <span class="brand-sub">after-school classes</span></span>
+            <span>Afterbell</span>
           </button>
 
           <!-- One button: opens the cart, and on the cart page takes you back -->
@@ -186,7 +186,7 @@
                         <i v-for="n in 5" :key="n" :class="starClass(lesson.rating, n)" aria-hidden="true"></i>
                         <span class="rating-num">{{ lesson.rating.toFixed(1) }}</span>
                       </div>
-                      <span class="price">{{ formatPrice(lesson.price) }}</span>
+                      <span class="price"><span class="currency">AED</span> {{ lesson.price.toLocaleString('en-US') }}</span>
                     </div>
 
                     <p class="lesson-teacher" v-if="teacherName(lesson)">
