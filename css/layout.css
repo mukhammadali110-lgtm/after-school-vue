@@ -129,7 +129,6 @@ main {
   border-radius: 16px;
   background: #fff;
   font-size: 17px;
-  box-shadow: var(--shadow-1);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search input::placeholder {
@@ -176,7 +175,6 @@ main {
   border-radius: 16px;
   background: #fff;
   font-weight: 500;
-  box-shadow: var(--shadow-1);
   cursor: pointer;
 }
 .select-wrap select:focus-visible {
@@ -201,7 +199,6 @@ main {
   border: 1.5px solid var(--line);
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--shadow-1);
 }
 .order-toggle button {
   display: inline-flex;
