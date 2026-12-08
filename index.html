@@ -55,9 +55,6 @@
         <section v-if="page === 'lessons'" aria-labelledby="lessons-title">
           <div class="intro">
             <h1 id="lessons-title">After-school classes across the UAE</h1>
-            <p>
-              Pick a class, add a place for each child, and book with just a name and phone number.
-            </p>
           </div>
 
           <div class="shop">
@@ -153,7 +150,8 @@
 
               <!-- Lessons -->
               <template v-else>
-                <div class="results-line" aria-live="polite">
+                <!-- the count only shows while a search or teacher filter is on -->
+                <div v-if="searchIds !== null || chosenTeacher" class="results-line" aria-live="polite">
                   <span>
                     <strong>{{ sortedLessons.length }}</strong>
                     {{ sortedLessons.length === 1 ? 'lesson' : 'lessons' }}

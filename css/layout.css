@@ -81,13 +81,6 @@ main {
   font-weight: 700;
   text-wrap: balance;
 }
-.intro p {
-  margin: 0;
-  text-wrap: pretty;
-  max-width: 60ch;
-  color: var(--ink-soft);
-  font-size: 17px;
-}
 
 /* ---------- Two columns: filters on the left, lessons on the right ---------- */
 .shop {
@@ -355,9 +348,6 @@ main {
     width: 52px;
     margin: 0;
     line-height: 40px;
-  }
-  .intro p {
-    display: none;
   }
   /* long radio lists become one row you can swipe sideways */
   .radio-group.scroll-row {
