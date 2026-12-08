@@ -304,26 +304,65 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="phone">Phone</label>
+                  <label for="email">Email</label>
                   <input
-                    id="phone"
+                    id="email"
                     class="input"
-                    :class="{ invalid: touched.phone && !phoneValid, valid: phoneValid }"
-                    v-model="phone"
-                    @blur="touched.phone = true"
-                    inputmode="numeric"
-                    autocomplete="tel"
-                    placeholder="07123456789"
-                    aria-describedby="phone-hint"
+                    :class="{ invalid: touched.email && !emailValid, valid: emailValid }"
+                    v-model="email"
+                    @blur="touched.email = true"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="jane@example.com"
+                    aria-describedby="email-hint"
                   />
-                  <p id="phone-hint" class="hint" :class="{ error: touched.phone && !phoneValid, ok: phoneValid }">
-                    <i v-if="phoneValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                    <i v-else-if="touched.phone" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                    {{ touched.phone && !phoneValid ? 'Use numbers only, 7 to 15 digits, no spaces.' : 'Numbers only.' }}
+                  <p id="email-hint" class="hint" :class="{ error: touched.email && !emailValid, ok: emailValid }">
+                    <i v-if="emailValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <i v-else-if="touched.email" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    {{ touched.email && !emailValid ? 'Enter an email like jane@example.com.' : 'For your booking details.' }}
                   </p>
                 </div>
 
-                <!-- Always visible; only clickable when name and phone are valid -->
+                <div class="form-field">
+                  <label for="phone">Mobile number</label>
+                  <div class="phone-row">
+                    <!-- Country code picker: a real select laid over a small label that shows the flag and code -->
+                    <div class="dial">
+                      <span class="dial-face" aria-hidden="true">
+                        <span class="dial-flag">{{ chosenCountry.flag }}</span>
+                        +{{ chosenCountry.dial }}
+                        <i class="fa-solid fa-chevron-down"></i>
+                      </span>
+                      <select id="country" class="dial-select" v-model="country" aria-label="Country calling code">
+                        <option v-for="c in countries" :key="c.iso" :value="c.iso">
+                          {{ c.flag }} {{ c.name }} (+{{ c.dial }})
+                        </option>
+                      </select>
+                    </div>
+                    <input
+                      id="phone"
+                      class="input"
+                      :class="{ invalid: touched.phone && !phoneValid, valid: phoneValid }"
+                      v-model="phone"
+                      @blur="touched.phone = true"
+                      type="tel"
+                      inputmode="tel"
+                      autocomplete="tel-national"
+                      :placeholder="chosenCountry.example"
+                      aria-describedby="phone-hint"
+                    />
+                  </div>
+                  <p id="phone-hint" class="hint" :class="{ error: touched.phone && !phoneValid, ok: phoneValid }">
+                    <i v-if="phoneValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <i v-else-if="touched.phone" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    {{ touched.phone && !phoneValid ? 'Numbers only: ' + phoneRule + '.' : chosenCountry.name + ': ' + phoneRule + '.' }}
+                  </p>
+                </div>
+
+                <!-- Always visible; only clickable when name, email and phone are valid -->
                 <button class="btn btn-primary checkout-btn" type="submit" :disabled="!canCheckout">
                   <template v-if="submitting"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending order…</template>
                   <template v-else>Checkout</template>
@@ -344,6 +383,7 @@
     <script src="vendor/vue.global.prod.js"></script>
     <script src="js/config.js"></script>
     <script src="js/api.js"></script>
+    <script src="js/countries.js"></script>
     <script src="js/validation.js"></script>
     <script src="js/app.js"></script>
   </body>

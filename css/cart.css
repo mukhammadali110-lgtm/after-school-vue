@@ -137,6 +137,55 @@
 .input.valid {
   border-color: var(--ok);
 }
+/* Phone: country code picker beside the number */
+.phone-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+.dial {
+  position: relative;
+}
+.dial-face {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 12px 0 14px;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dial-flag {
+  font-size: 20px;
+  line-height: 1;
+}
+.dial-face .fa-chevron-down {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+/* the real select covers the label, invisible, so taps open the native list */
+.dial-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.dial:hover .dial-face {
+  border-color: var(--ink-soft);
+}
+.dial:focus-within .dial-face {
+  border-color: var(--action);
+  box-shadow: 0 0 0 4px var(--action-soft);
+}
+
 .hint {
   display: flex;
   align-items: center;
