@@ -16,7 +16,7 @@ A Vue 3 app where students and parents book after-school classes. It talks to th
 | `index.html` | The page: lessons page, cart page and checkout form (Vue template) |
 | `js/config.js` | `API_BASE`: `http://localhost:3000` on my computer, the Render URL on GitHub Pages |
 | `js/api.js` | One function per REST route: GET lessons, search, teachers, POST order, PUT lesson |
-| `js/validation.js` | Regular expressions: name letters only, email format, phone numbers only (length per country) |
+| `js/validation.js` | Regular expressions: first name and surname letters only, email format, phone numbers only (length per country) |
 | `js/countries.js` | Country calling codes for the phone picker; guesses the country from the device time zone and switches when a number is typed with + or 00 |
 | `js/app.js` | The Vue app: data, computed values, methods |
 | `css/*.css` | Styles (colours, layout, lesson cards, cart) |
@@ -31,7 +31,7 @@ A Vue 3 app where students and parents book after-school classes. It talks to th
 | Add to cart (always visible, disabled at 0, one click = one space) | `addToCart()` with `v-on:click`; `:disabled="lesson.space === 0"` |
 | Cart button enabled after one item; toggles the two pages | `toggleCart()`, `cartButtonEnabled` |
 | Remove from cart puts the space back | `removeFromCart()` |
-| Checkout on the cart page, disabled until name, email and phone are valid | `canCheckout`, `isValidName`, `isValidEmail`, `isValidPhone` |
+| Checkout on the cart page, disabled until first name, surname, email and phone are valid | `canCheckout`, `isValidName` (used for both names), `isValidEmail`, `isValidPhone` |
 | Confirmation message | the "Order submitted" panel (`confirmation`) |
 | GET lessons / POST order / PUT spaces | `fetchLessons`, `saveOrder`, `updateLesson` in `js/api.js`, called in `loadLessons()` and `checkout()` |
 | Search on the server | `runSearch()` calls `GET /search?q=` (as you type, 300 ms after the last key) |

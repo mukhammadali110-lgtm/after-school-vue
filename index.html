@@ -284,23 +284,45 @@
                   <span class="total">{{ formatPrice(cartTotal) }}</span>
                 </div>
 
-                <div class="form-field">
-                  <label for="name">Name</label>
-                  <input
-                    id="name"
-                    class="input"
-                    :class="{ invalid: touched.name && !nameValid, valid: nameValid }"
-                    v-model="name"
-                    @blur="touched.name = true"
-                    autocomplete="name"
-                    placeholder="Jane Doe"
-                    aria-describedby="name-hint"
-                  />
-                  <p id="name-hint" class="hint" :class="{ error: touched.name && !nameValid, ok: nameValid }">
-                    <i v-if="nameValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                    <i v-else-if="touched.name" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                    {{ touched.name && !nameValid ? 'Use letters only (spaces between names are fine).' : 'Letters only.' }}
-                  </p>
+                <div class="name-row">
+                  <div class="form-field">
+                    <label for="first-name">First name</label>
+                    <input
+                      id="first-name"
+                      class="input"
+                      :class="{ invalid: touched.firstName && !firstNameValid, valid: firstNameValid }"
+                      v-model="firstName"
+                      @blur="touched.firstName = true"
+                      autocomplete="given-name"
+                      autocapitalize="words"
+                      placeholder="Jane"
+                      aria-describedby="first-name-hint"
+                    />
+                    <p id="first-name-hint" class="hint" :class="{ error: touched.firstName && !firstNameValid, ok: firstNameValid }">
+                      <i v-if="firstNameValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                      <i v-else-if="touched.firstName" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                      {{ touched.firstName && !firstNameValid ? 'Use letters only.' : 'Letters only.' }}
+                    </p>
+                  </div>
+                  <div class="form-field">
+                    <label for="last-name">Surname</label>
+                    <input
+                      id="last-name"
+                      class="input"
+                      :class="{ invalid: touched.lastName && !lastNameValid, valid: lastNameValid }"
+                      v-model="lastName"
+                      @blur="touched.lastName = true"
+                      autocomplete="family-name"
+                      autocapitalize="words"
+                      placeholder="Doe"
+                      aria-describedby="last-name-hint"
+                    />
+                    <p id="last-name-hint" class="hint" :class="{ error: touched.lastName && !lastNameValid, ok: lastNameValid }">
+                      <i v-if="lastNameValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                      <i v-else-if="touched.lastName" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                      {{ touched.lastName && !lastNameValid ? 'Use letters only.' : 'Letters only.' }}
+                    </p>
+                  </div>
                 </div>
 
                 <div class="form-field">
@@ -362,7 +384,7 @@
                   </p>
                 </div>
 
-                <!-- Always visible; only clickable when name, email and phone are valid -->
+                <!-- Always visible; only clickable when first name, surname, email and phone are valid -->
                 <button class="btn btn-primary checkout-btn" type="submit" :disabled="!canCheckout">
                   <template v-if="submitting"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending order…</template>
                   <template v-else>Checkout</template>

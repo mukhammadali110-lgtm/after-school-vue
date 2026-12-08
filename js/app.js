@@ -43,12 +43,13 @@ createApp({
       teacherLessonIds: null, // ids of the chosen teacher's lessons
 
       // Checkout form
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       phone: '',
       country: guessCountry(), // calling code, guessed from the device time zone
       countries: COUNTRIES,
-      touched: { name: false, email: false, phone: false }, // only show errors after typing
+      touched: { firstName: false, lastName: false, email: false, phone: false }, // only show errors after typing
       submitting: false,
       orderError: '',
       confirmation: null, // filled in after a successful order
@@ -119,8 +120,11 @@ createApp({
       return this.cartLines.reduce((sum, line) => sum + line.lesson.price * line.qty, 0)
     },
 
-    nameValid() {
-      return isValidName(this.name)
+    firstNameValid() {
+      return isValidName(this.firstName)
+    },
+    lastNameValid() {
+      return isValidName(this.lastName)
     },
     emailValid() {
       return isValidEmail(this.email)
@@ -152,7 +156,7 @@ createApp({
 
     // Checkout is only clickable when every field is valid
     canCheckout() {
-      return this.nameValid && this.emailValid && this.phoneValid && this.cartCount > 0 && !this.submitting
+      return this.firstNameValid && this.lastNameValid && this.emailValid && this.phoneValid && this.cartCount > 0 && !this.submitting
     },
 
     // The cart button works on the cart page, or on the lessons page once something is in the cart
@@ -349,7 +353,7 @@ createApp({
 
     // Checkout: POST the order, then PUT the new spaces for each lesson
     checkout() {
-      this.touched = { name: true, email: true, phone: true }
+      this.touched = { firstName: true, lastName: true, email: true, phone: true }
       if (!this.canCheckout) return
 
       this.submitting = true
@@ -357,7 +361,8 @@ createApp({
 
       const lines = this.cartLines // keep a copy before the cart is emptied
       const order = {
-        name: this.name.trim(),
+        firstName: this.firstName.trim(),
+        lastName: this.lastName.trim(),
         email: this.email.trim(),
         // digits only: country code + local number, e.g. 971501234567
         phone: this.chosenCountry.dial + this.localNumber,
@@ -376,7 +381,7 @@ createApp({
         })
         .then((result) => {
           this.confirmation = {
-            name: order.name,
+            name: order.firstName,
             orderId: result.orderId,
             places: this.cartCount,
             total: this.cartTotal,
@@ -384,10 +389,11 @@ createApp({
           }
           // Start fresh
           this.cart = []
-          this.name = ''
+          this.firstName = ''
+          this.lastName = ''
           this.email = ''
           this.phone = ''
-          this.touched = { name: false, email: false, phone: false }
+          this.touched = { firstName: false, lastName: false, email: false, phone: false }
         })
         .catch((error) => {
           this.orderError = 'Your order did not go through: ' + error.message

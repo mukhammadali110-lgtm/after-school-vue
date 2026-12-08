@@ -137,6 +137,18 @@
 .input.valid {
   border-color: var(--ok);
 }
+/* First name and surname side by side; stacked on narrow screens */
+.name-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  column-gap: 12px;
+}
+.name-row > .form-field,
+.name-row .input {
+  min-width: 0; /* let each box shrink to its column instead of poking out */
+  width: 100%;
+}
+
 /* Phone: country code picker beside the number */
 .phone-row {
   display: grid;

@@ -1,6 +1,6 @@
 // validation.js - checks for the checkout form, using regular expressions.
 
-// Name: letters only. One space between words is allowed ("Jane Doe").
+// First name or surname: letters only. One space between words is allowed ("Mary Ann", "Van Dyke").
 function isValidName(name) {
   return /^[A-Za-z]+( [A-Za-z]+)*$/.test(name.trim())
 }
