@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "vue-app/index.html"
+        ],
+        "createdAt": "2026-12-08T12:07:46.196Z",
+        "reason": "user confirmed: chose the 'Friendly app cards' option described as a warm tinted page"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "vue-app/index.html"
+        ],
+        "createdAt": "2026-12-08T12:07:46.212Z",
+        "reason": "agent: false positive, Vue :src bindings set src at runtime; images seen loading in the browser"
+      }
+    ]
+  }
+}

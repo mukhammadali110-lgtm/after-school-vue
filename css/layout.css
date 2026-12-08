@@ -65,7 +65,7 @@
   color: var(--off-ink);
 }
 .cart-count.bump {
-  animation: bump 0.5s var(--spring);
+  animation: bump 0.5s var(--ease-press);
 }
 @keyframes bump {
   35% {
@@ -248,7 +248,7 @@ main {
   background: #fff;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.25s var(--spring);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.25s var(--ease-press);
 }
 .chip:active {
   transform: scale(0.96);

@@ -176,7 +176,7 @@
   font-size: 44px;
   line-height: 1;
   color: var(--ok);
-  animation: pop 0.6s var(--spring);
+  animation: pop 0.6s var(--ease-press);
 }
 @keyframes pop {
   from {

@@ -98,7 +98,7 @@
   height: 12px;
   border-radius: 50%;
   background: currentColor;
-  transition: transform 0.5s var(--spring), background-color 0.3s, box-shadow 0.3s;
+  transition: transform 0.5s var(--ease-press), background-color 0.3s, box-shadow 0.3s;
 }
 /* A taken seat drains to an empty ring */
 .dot.taken {
