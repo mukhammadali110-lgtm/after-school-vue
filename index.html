@@ -60,161 +60,168 @@
             </p>
           </div>
 
-          <!-- Search and sort -->
-          <div class="toolbar">
-            <div>
-              <label class="field-label" for="search">Search</label>
-              <div class="search">
-                <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                <input
-                  id="search"
-                  ref="search"
-                  type="search"
-                  v-model="searchText"
-                  placeholder="Try “art”, “Hendon” or “100”"
-                  autocomplete="off"
-                />
-                <span v-if="searching" class="search-clear busy" aria-hidden="true">
-                  <i class="fa-solid fa-spinner fa-spin"></i>
-                </span>
-                <button v-else-if="searchText" class="search-clear" type="button" @click="clearSearch" aria-label="Clear search">
-                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          <div class="shop">
+            <!-- ===== Left column: search, sort and teacher filters ===== -->
+            <aside class="filters" aria-label="Search and filters">
+              <div class="panel side-card">
+                <label class="side-title" for="search">Search activities</label>
+                <div class="search">
+                  <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                  <input
+                    id="search"
+                    ref="search"
+                    type="search"
+                    v-model="searchText"
+                    placeholder="Subject or place"
+                    autocomplete="off"
+                  />
+                  <span v-if="searching" class="search-clear busy" aria-hidden="true">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                  </span>
+                  <button v-else-if="searchText" class="search-clear" type="button" @click="clearSearch" aria-label="Clear search">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel side-card">
+                <h2 class="side-title">Sort</h2>
+                <fieldset class="radio-group">
+                  <legend>By</legend>
+                  <label class="radio" v-for="option in sortOptions" :key="option.value">
+                    <input type="radio" name="sort-by" :value="option.value" v-model="sortBy" />
+                    <span>{{ option.label }}</span>
+                  </label>
+                </fieldset>
+                <fieldset class="radio-group">
+                  <legend>Order</legend>
+                  <label class="radio">
+                    <input type="radio" name="sort-order" value="asc" v-model="sortOrder" />
+                    <span>Ascending <small>{{ orderLabels.asc }}</small></span>
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="sort-order" value="desc" v-model="sortOrder" />
+                    <span>Descending <small>{{ orderLabels.desc }}</small></span>
+                  </label>
+                </fieldset>
+              </div>
+
+              <div class="panel side-card" v-if="teachers.length">
+                <h2 class="side-title">Teacher</h2>
+                <fieldset class="radio-group">
+                  <legend class="visually-hidden">Show lessons by teacher</legend>
+                  <label class="radio">
+                    <input type="radio" name="teacher" value="" :checked="teacherId === ''" @change="chooseTeacher('')" />
+                    <span>All teachers</span>
+                  </label>
+                  <label class="radio" v-for="teacher in teachers" :key="teacher._id">
+                    <input type="radio" name="teacher" :value="teacher._id" :checked="teacherId === teacher._id" @change="chooseTeacher(teacher._id)" />
+                    <span>{{ teacher.firstName }} {{ teacher.lastName }}</span>
+                  </label>
+                </fieldset>
+              </div>
+            </aside>
+
+            <!-- ===== Right column: the lessons ===== -->
+            <div class="results">
+              <!-- Loading -->
+              <template v-if="status === 'loading'">
+                <div class="results-line"><span>Loading lessons…</span></div>
+                <p v-if="slowServer" class="wake-note">
+                  <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+                  Waking up the server. The free hosting plan sleeps when nobody uses it, so this first load can take up to a minute.
+                </p>
+                <div class="grid" aria-hidden="true">
+                  <div class="lesson skeleton" v-for="n in 6" :key="n">
+                    <div class="lesson-head"><span class="lesson-icon bar"></span><div class="bar" style="width: 60%"></div></div>
+                    <div class="bar" style="width: 80%"></div>
+                    <div class="bar" style="width: 50%"></div>
+                    <div class="bar tall"></div>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Could not load -->
+              <div v-else-if="status === 'error'" class="notice" role="alert">
+                <div class="notice-icon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></div>
+                <h2>We couldn't load the lessons</h2>
+                <p>The server didn't answer ({{ loadError }}). Check your connection and try again.</p>
+                <button class="btn btn-primary" type="button" @click="loadLessons">
+                  <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try again
                 </button>
               </div>
-            </div>
 
-            <div class="sort">
-              <div>
-                <label class="field-label" for="sort-by">Sort by</label>
-                <div class="select-wrap">
-                  <select id="sort-by" v-model="sortBy">
-                    <option value="topic">Subject</option>
-                    <option value="location">Location</option>
-                    <option value="price">Price</option>
-                    <option value="space">Spaces left</option>
-                  </select>
-                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
-                </div>
-              </div>
-              <div>
-                <span class="field-label" id="order-label">Order</span>
-                <div class="order-toggle" role="group" aria-labelledby="order-label">
-                  <button type="button" :aria-pressed="sortOrder === 'asc'" @click="sortOrder = 'asc'">
-                    <i class="fa-solid fa-arrow-up-short-wide" aria-hidden="true"></i>{{ orderLabels.asc }}
-                  </button>
-                  <button type="button" :aria-pressed="sortOrder === 'desc'" @click="sortOrder = 'desc'">
-                    <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>{{ orderLabels.desc }}
+              <!-- Lessons -->
+              <template v-else>
+                <div class="results-line" aria-live="polite">
+                  <span>
+                    <strong>{{ sortedLessons.length }}</strong>
+                    {{ sortedLessons.length === 1 ? 'lesson' : 'lessons' }}
+                    <template v-if="chosenTeacher"> taught by {{ chosenTeacher.firstName }} {{ chosenTeacher.lastName }}</template>
+                    <template v-if="searchIds !== null"> matching “{{ searchText.trim() }}”</template>
+                  </span>
+                  <button v-if="searchIds !== null || chosenTeacher" class="link-btn" type="button" @click="clearFilters">
+                    Show all
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
+                <p v-if="searchError" class="form-error" role="alert">Search failed: {{ searchError }}</p>
 
-          <!-- Teachers: pick one to see only their lessons -->
-          <div class="teachers" v-if="teachers.length">
-            <span class="field-label" id="teacher-label">Teachers</span>
-            <div class="chips" role="group" aria-labelledby="teacher-label">
-              <button type="button" class="chip all" :aria-pressed="teacherId === ''" @click="chooseTeacher('')">
-                All teachers
-              </button>
-              <button
-                v-for="teacher in teachers"
-                :key="teacher._id"
-                type="button"
-                class="chip"
-                :aria-pressed="teacherId === teacher._id"
-                @click="chooseTeacher(teacher._id)"
-              >
-                <span class="chip-face" aria-hidden="true">{{ initials(teacher) }}</span>
-                {{ teacher.firstName }} {{ teacher.lastName }}
-              </button>
-            </div>
-          </div>
+                <div v-if="sortedLessons.length" class="grid">
+                  <!-- v-for draws one card per lesson -->
+                  <article class="lesson" v-for="lesson in sortedLessons" :key="lesson._id">
+                    <div class="lesson-head">
+                      <!-- Font Awesome icon for the subject -->
+                      <span class="lesson-icon" :class="subjectClass(lesson)" aria-hidden="true">
+                        <i class="fa-solid" :class="lesson.icon || 'fa-graduation-cap'"></i>
+                      </span>
+                      <div class="lesson-name">
+                        <h2 class="lesson-title">{{ lesson.topic }}</h2>
+                        <p class="lesson-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ lesson.location }}</p>
+                      </div>
+                    </div>
 
-          <!-- Loading -->
-          <template v-if="status === 'loading'">
-            <div class="results-line"><span>Loading lessons…</span></div>
-            <p v-if="slowServer" class="wake-note">
-              <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
-              Waking up the server. The free hosting plan sleeps when nobody uses it, so this first load can take up to a minute.
-            </p>
-            <div class="grid" aria-hidden="true">
-              <div class="lesson skeleton" v-for="n in 8" :key="n">
-                <div class="lesson-art"></div>
-                <div class="lesson-body">
-                  <div class="bar" style="width: 60%"></div>
-                  <div class="bar" style="width: 80%"></div>
-                  <div class="bar" style="width: 40%"></div>
+                    <div class="lesson-sub">
+                      <!-- Star rating, e.g. 4.5 = four full stars and one half star -->
+                      <div class="rating" v-if="lesson.rating" role="img" :aria-label="'Rated ' + lesson.rating + ' out of 5'">
+                        <i v-for="n in 5" :key="n" :class="starClass(lesson.rating, n)" aria-hidden="true"></i>
+                        <span class="rating-num">{{ lesson.rating.toFixed(1) }}</span>
+                      </div>
+                      <span class="price">{{ formatPrice(lesson.price) }}</span>
+                    </div>
+
+                    <p class="lesson-teacher" v-if="teacherName(lesson)">
+                      <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>{{ teacherName(lesson) }}
+                    </p>
+
+                    <div class="seats" :class="{ low: lesson.space > 0 && lesson.space <= 2, none: lesson.space === 0 }">
+                      <span class="dots" aria-hidden="true">
+                        <span v-for="n in seatCount(lesson)" :key="n" class="dot" :class="{ taken: n > lesson.space }"></span>
+                      </span>
+                      <span class="seats-text">{{ seatsLabel(lesson) }}</span>
+                    </div>
+
+                    <!-- Always visible; disabled when there are no spaces left -->
+                    <button
+                      class="btn btn-primary"
+                      type="button"
+                      :disabled="lesson.space === 0"
+                      v-on:click="addToCart(lesson)"
+                    >
+                      <template v-if="lesson.space > 0"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add to cart</template>
+                      <template v-else>Fully booked</template>
+                    </button>
+                  </article>
                 </div>
-              </div>
-            </div>
-          </template>
 
-          <!-- Could not load -->
-          <div v-else-if="status === 'error'" class="notice" role="alert">
-            <div class="notice-icon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></div>
-            <h2>We couldn't load the lessons</h2>
-            <p>The server didn't answer ({{ loadError }}). Check your connection and try again.</p>
-            <button class="btn btn-primary" type="button" @click="loadLessons">
-              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try again
-            </button>
-          </div>
-
-          <!-- Lessons -->
-          <template v-else>
-            <div class="results-line" aria-live="polite">
-              <span>
-                <strong>{{ sortedLessons.length }}</strong>
-                {{ sortedLessons.length === 1 ? 'lesson' : 'lessons' }}
-                <template v-if="chosenTeacher"> taught by {{ chosenTeacher.firstName }} {{ chosenTeacher.lastName }}</template>
-                <template v-if="searchIds !== null"> matching “{{ searchText.trim() }}”</template>
-              </span>
-              <button v-if="searchIds !== null || chosenTeacher" class="link-btn" type="button" @click="clearFilters">
-                Show all
-              </button>
-            </div>
-            <p v-if="searchError" class="form-error" role="alert">Search failed: {{ searchError }}</p>
-
-            <div v-if="sortedLessons.length" class="grid">
-              <!-- v-for draws one card per lesson -->
-              <article class="lesson" v-for="lesson in sortedLessons" :key="lesson._id">
-                <img class="lesson-art" :src="imageUrl(lesson)" :alt="lesson.topic + ' lesson'" width="480" height="360" loading="lazy" />
-                <div class="lesson-body">
-                  <div class="lesson-top">
-                    <h2 class="lesson-title">{{ lesson.topic }}</h2>
-                    <span class="price">{{ formatPrice(lesson.price) }}</span>
-                  </div>
-                  <ul class="meta">
-                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ lesson.location }}</li>
-                    <li v-if="teacherName(lesson)"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>{{ teacherName(lesson) }}</li>
-                  </ul>
-                  <div class="seats" :class="{ low: lesson.space > 0 && lesson.space <= 2, none: lesson.space === 0 }">
-                    <span class="dots" aria-hidden="true">
-                      <span v-for="n in seatCount(lesson)" :key="n" class="dot" :class="{ taken: n > lesson.space }"></span>
-                    </span>
-                    <span class="seats-text">{{ seatsLabel(lesson) }}</span>
-                  </div>
-                  <!-- Always visible; disabled when there are no spaces left -->
-                  <button
-                    class="btn btn-primary"
-                    type="button"
-                    :disabled="lesson.space === 0"
-                    v-on:click="addToCart(lesson)"
-                  >
-                    <template v-if="lesson.space > 0"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add to cart</template>
-                    <template v-else>Fully booked</template>
-                  </button>
+                <div v-else class="notice">
+                  <div class="notice-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                  <h2>No lessons match</h2>
+                  <p>Try another word, or show all lessons again.</p>
+                  <button class="btn btn-quiet" type="button" @click="clearFilters">Show all lessons</button>
                 </div>
-              </article>
+              </template>
             </div>
-
-            <div v-else class="notice">
-              <div class="notice-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
-              <h2>No lessons match</h2>
-              <p>Try another word, or show all lessons again.</p>
-              <button class="btn btn-quiet" type="button" @click="clearFilters">Show all lessons</button>
-            </div>
-          </template>
+          </div>
         </section>
 
         <!-- ===================== Cart page ===================== -->
@@ -253,7 +260,7 @@
               <div class="panel">
                 <ul class="cart-lines">
                   <li class="cart-line" v-for="line in cartLines" :key="line.lesson._id">
-                    <img class="cart-thumb" :src="imageUrl(line.lesson)" alt="" width="76" height="76" />
+                    <span class="lesson-icon cart-thumb" :class="subjectClass(line.lesson)" aria-hidden="true"><i class="fa-solid" :class="line.lesson.icon || 'fa-graduation-cap'"></i></span>
                     <div>
                       <p class="line-title">{{ line.lesson.topic }}</p>
                       <p class="line-sub">

@@ -25,8 +25,8 @@ A Vue 3 app where students and parents book after-school classes. It talks to th
 | Requirement | Where |
 |---|---|
 | Lesson list with `v-for` | `index.html`, `<article class="lesson" v-for="lesson in sortedLessons">` |
-| Subject, location, price, spaces, image | each card; images come from the server's `/images` route |
-| Sort by subject / location / price / spaces, asc or desc | `sortBy`, `sortOrder` and the `sortedLessons` computed value |
+| Subject, location, price, spaces, Font Awesome icon | each card; the icon name (`lesson.icon`) and star `rating` come from the database |
+| Sort by subject / location / price / spaces, asc or desc | radio buttons in the left column; `sortBy`, `sortOrder` and the `sortedLessons` computed value |
 | Add to cart (always visible, disabled at 0, one click = one space) | `addToCart()` with `v-on:click`; `:disabled="lesson.space === 0"` |
 | Cart button enabled after one item; toggles the two pages | `toggleCart()`, `cartButtonEnabled` |
 | Remove from cart puts the space back | `removeFromCart()` |
@@ -34,7 +34,7 @@ A Vue 3 app where students and parents book after-school classes. It talks to th
 | Confirmation message | the "Order submitted" panel (`confirmation`) |
 | GET lessons / POST order / PUT spaces | `fetchLessons`, `saveOrder`, `updateLesson` in `js/api.js`, called in `loadLessons()` and `checkout()` |
 | Search on the server | `runSearch()` calls `GET /search?q=` (as you type, 300 ms after the last key) |
-| Teachers | the teacher chips call `GET /teachers/:id/lessons` |
+| Teachers | the Teacher radio buttons call `GET /teachers/:id/lessons` |
 
 ## Run it locally
 
