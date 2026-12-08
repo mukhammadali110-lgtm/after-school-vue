@@ -114,11 +114,14 @@
 .input {
   height: 52px;
   padding: 0 16px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--ink-faint);
   border-radius: 14px;
   background: #fff;
   font-size: 17px;
   transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder {
+  color: #776a5d;
 }
 .input:focus {
   outline: none;
