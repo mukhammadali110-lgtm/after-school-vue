@@ -2,7 +2,7 @@
 
 A Vue 3 app where students and parents book after-school classes. It talks to the Express.js REST API on Render.
 
-- Live app (GitHub Pages): https://abdumannon-m.github.io/after-school-vue/
+- Live app (GitHub Pages): https://mukhammadali110-lgtm.github.io/after-school-vue/
 - Back end: https://m00985921-after-school.onrender.com/lessons
 
 ## How it is built
