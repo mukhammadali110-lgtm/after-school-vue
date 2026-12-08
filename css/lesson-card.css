@@ -1,0 +1,133 @@
+/* lesson-card.css - one card per lesson, with seats left as dots. */
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.lesson:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+}
+
+.lesson-art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ground-deep);
+}
+
+.lesson-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.lesson-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lesson-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.price {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.meta i {
+  width: 18px;
+  margin-right: 7px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+/* Seats left: green when plenty, orange when 1-2, grey when full */
+.seats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.seats.low {
+  background: var(--low-soft);
+  color: var(--low);
+}
+.seats.none {
+  background: var(--off);
+  color: var(--off-ink);
+}
+.seats-text {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.5s var(--spring), background-color 0.3s, box-shadow 0.3s;
+}
+/* A taken seat drains to an empty ring */
+.dot.taken {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.4;
+  transform: scale(0.78);
+}
+
+.lesson .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Grey placeholder cards while the lessons load */
+.skeleton {
+  pointer-events: none;
+}
+.skeleton .lesson-art,
+.skeleton .bar {
+  background: linear-gradient(90deg, #f6e9dd 0%, #fbf3ec 50%, #f6e9dd 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton .bar {
+  height: 14px;
+  border-radius: 7px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
