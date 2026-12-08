@@ -54,7 +54,7 @@
         <!-- ===================== Lessons page ===================== -->
         <section v-if="page === 'lessons'" aria-labelledby="lessons-title">
           <div class="intro">
-            <h1 id="lessons-title">After-school classes near you</h1>
+            <h1 id="lessons-title">After-school classes in north-west London</h1>
             <p>
               Pick a class, add a place for each child, and book with just a name and phone number.
             </p>
@@ -86,7 +86,7 @@
 
               <div class="panel side-card">
                 <h2 class="side-title">Sort</h2>
-                <fieldset class="radio-group">
+                <fieldset class="radio-group scroll-row">
                   <legend>By</legend>
                   <label class="radio" v-for="option in sortOptions" :key="option.value">
                     <input type="radio" name="sort-by" :value="option.value" v-model="sortBy" />
@@ -108,7 +108,7 @@
 
               <div class="panel side-card" v-if="teachers.length">
                 <h2 class="side-title">Teacher</h2>
-                <fieldset class="radio-group">
+                <fieldset class="radio-group scroll-row">
                   <legend class="visually-hidden">Show lessons by teacher</legend>
                   <label class="radio">
                     <input type="radio" name="teacher" value="" :checked="teacherId === ''" @change="chooseTeacher('')" />
@@ -336,6 +336,10 @@
           </template>
         </section>
       </main>
+
+      <footer class="site-footer">
+        Coursework demo (CST3144, M00985921): lessons, teachers and ratings are made up.
+      </footer>
     </div>
 
     <!-- Vue library first, then our scripts in order -->
