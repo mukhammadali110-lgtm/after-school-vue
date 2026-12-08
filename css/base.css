@@ -1,0 +1,160 @@
+/* base.css - colours, fonts, spacing and the plain browser parts. */
+
+:root {
+  /* Warm page and white cards */
+  --ground: #fcefe3;
+  --ground-deep: #f6e0cc;
+  --card: #ffffff;
+  --line: #efdccb;
+
+  /* Text */
+  --ink: #1d2742;
+  --ink-soft: #56607a;
+  --ink-faint: #a08670;
+
+  /* The one action colour: only on things you can press */
+  --action: #2f48d9;
+  --action-hover: #2338b5;
+  --action-soft: #e3e8ff;
+
+  /* States */
+  --ok: #1c7a4e;
+  --ok-soft: #ddf3e7;
+  --low: #b4441c;
+  --low-soft: #ffe8d6;
+  --danger: #c0352b;
+  --danger-soft: #fde6e3;
+  --off: #ebe3db;
+  --off-ink: #625b51;
+
+  /* Shape and depth */
+  --r-card: 22px;
+  --r-ctl: 14px;
+  --shadow-1: 0 1px 2px rgba(74, 38, 12, 0.06), 0 10px 28px -16px rgba(74, 38, 12, 0.3);
+  --shadow-2: 0 2px 4px rgba(74, 38, 12, 0.08), 0 22px 44px -20px rgba(74, 38, 12, 0.4);
+
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #dcc3ad var(--ground);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+  caret-color: var(--action);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--action);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ground);
+}
+::-webkit-scrollbar-thumb {
+  background: #dcc3ad;
+  border-radius: 999px;
+  border: 3px solid var(--ground);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+
+/* Hide the app until Vue has finished drawing it */
+[v-cloak] {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s var(--spring), background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background: var(--action);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--action-hover);
+}
+/* Disabled buttons stay visible but lose the action colour */
+.btn:disabled {
+  background: var(--off);
+  color: var(--off-ink);
+  cursor: not-allowed;
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+.btn-quiet:hover:not(:disabled) {
+  background: #fff;
+  border-color: #e3c9b2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
