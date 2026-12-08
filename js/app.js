@@ -24,6 +24,12 @@ createApp({
       // Sorting
       sortBy: 'topic', // 'topic', 'location', 'price' or 'space'
       sortOrder: 'asc', // 'asc' or 'desc'
+      sortOptions: [
+        { value: 'topic', label: 'Subject' },
+        { value: 'location', label: 'Location' },
+        { value: 'price', label: 'Price' },
+        { value: 'space', label: 'Space' }
+      ],
 
       // Search (done on the server)
       searchText: '',
@@ -143,8 +149,16 @@ createApp({
   // methods: functions the page calls (mostly from v-on / @click)
   // ---------------------------------------------------------------------------
   methods: {
-    imageUrl(lesson) {
-      return API_BASE + '/images/' + lesson.image
+    // CSS class that gives each subject its own icon colour, e.g. 'subject-maths'
+    subjectClass(lesson) {
+      return 'subject-' + lesson.topic.toLowerCase()
+    },
+
+    // Which star to draw in position n (1 to 5) for a rating like 4.5
+    starClass(rating, n) {
+      if (rating >= n) return 'fa-solid fa-star' // full star
+      if (rating >= n - 0.5) return 'fa-solid fa-star-half-stroke' // half star
+      return 'fa-regular fa-star' // empty star
     },
 
     lessonById(id) {
