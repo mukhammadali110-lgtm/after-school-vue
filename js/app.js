@@ -43,13 +43,9 @@ createApp({
       teacherLessonIds: null, // ids of the chosen teacher's lessons
 
       // Checkout form
-      firstName: '',
-      lastName: '',
-      email: '',
+      name: '',
       phone: '',
-      country: guessCountry(), // calling code, guessed from the device time zone
-      countries: COUNTRIES,
-      touched: { firstName: false, lastName: false, email: false, phone: false }, // only show errors after typing
+      touched: { name: false, phone: false }, // only show errors after typing
       submitting: false,
       orderError: '',
       confirmation: null, // filled in after a successful order
@@ -120,43 +116,16 @@ createApp({
       return this.cartLines.reduce((sum, line) => sum + line.lesson.price * line.qty, 0)
     },
 
-    firstNameValid() {
-      return isValidName(this.firstName)
-    },
-    lastNameValid() {
-      return isValidName(this.lastName)
-    },
-    emailValid() {
-      return isValidEmail(this.email)
-    },
-    chosenCountry() {
-      return COUNTRIES.find((c) => c.iso === this.country) || COUNTRIES[0]
-    },
-    // The local number as the country expects it: a leading 0 is dropped
-    // (050... becomes 50...), and a pasted country code is taken off.
-    localNumber() {
-      const c = this.chosenCountry
-      let digits = this.phone
-      if (digits.startsWith(c.dial) && digits.length - c.dial.length >= c.min && digits.length > c.max) {
-        digits = digits.slice(c.dial.length)
-      }
-      if (digits.startsWith('0') && c.iso !== 'IT') {
-        digits = digits.slice(1)
-      }
-      return digits
+    nameValid() {
+      return isValidName(this.name)
     },
     phoneValid() {
-      return isValidPhone(this.localNumber, this.chosenCountry)
-    },
-    phoneRule() {
-      const c = this.chosenCountry
-      const count = c.min === c.max ? c.min : c.min + ' to ' + c.max
-      return count + ' digits after +' + c.dial
+      return isValidPhone(this.phone)
     },
 
-    // Checkout is only clickable when every field is valid
+    // Checkout is only clickable when the name and the phone number are valid
     canCheckout() {
-      return this.firstNameValid && this.lastNameValid && this.emailValid && this.phoneValid && this.cartCount > 0 && !this.submitting
+      return this.nameValid && this.phoneValid && this.cartCount > 0 && !this.submitting
     },
 
     // The cart button works on the cart page, or on the lessons page once something is in the cart
@@ -173,25 +142,6 @@ createApp({
     searchText() {
       clearTimeout(this.searchTimer)
       this.searchTimer = setTimeout(this.runSearch, 300)
-    },
-
-    // Phone: tidy what is typed or pasted.
-    // Spaces, dashes, dots and brackets are removed. If the number starts with
-    // + or 00 and a country code (e.g. +44 or 0044), the country picker
-    // switches to that country and the code is taken off the number.
-    // Letters are left in, so the "numbers only" check can still show.
-    phone(value) {
-      const cleaned = value.replace(/[\s\-().]/g, '')
-      if (/^(\+|00)/.test(cleaned)) {
-        const rest = cleaned.replace(/^(\+|00)/, '')
-        const match = countryFromTyped(rest)
-        if (match) {
-          this.country = match.iso
-          this.phone = rest.slice(match.dial.length)
-          return
-        }
-      }
-      if (cleaned !== value) this.phone = cleaned
     }
   },
 
@@ -353,7 +303,7 @@ createApp({
 
     // Checkout: POST the order, then PUT the new spaces for each lesson
     checkout() {
-      this.touched = { firstName: true, lastName: true, email: true, phone: true }
+      this.touched = { name: true, phone: true }
       if (!this.canCheckout) return
 
       this.submitting = true
@@ -361,12 +311,8 @@ createApp({
 
       const lines = this.cartLines // keep a copy before the cart is emptied
       const order = {
-        firstName: this.firstName.trim(),
-        lastName: this.lastName.trim(),
-        email: this.email.trim(),
-        // digits only: country code + local number, e.g. 971501234567
-        phone: this.chosenCountry.dial + this.localNumber,
-        country: this.chosenCountry.iso,
+        name: this.name.trim(),
+        phone: this.phone.trim(),
         items: lines.map((line) => ({ lessonId: line.lesson._id, spaces: line.qty }))
       }
 
@@ -381,7 +327,7 @@ createApp({
         })
         .then((result) => {
           this.confirmation = {
-            name: order.firstName,
+            name: order.name,
             orderId: result.orderId,
             places: this.cartCount,
             total: this.cartTotal,
@@ -389,11 +335,9 @@ createApp({
           }
           // Start fresh
           this.cart = []
-          this.firstName = ''
-          this.lastName = ''
-          this.email = ''
+          this.name = ''
           this.phone = ''
-          this.touched = { firstName: false, lastName: false, email: false, phone: false }
+          this.touched = { name: false, phone: false }
         })
         .catch((error) => {
           this.orderError = 'Your order did not go through: ' + error.message
