@@ -284,107 +284,48 @@
                   <span class="total">{{ formatPrice(cartTotal) }}</span>
                 </div>
 
-                <div class="name-row">
-                  <div class="form-field">
-                    <label for="first-name">First name</label>
-                    <input
-                      id="first-name"
-                      class="input"
-                      :class="{ invalid: touched.firstName && !firstNameValid, valid: firstNameValid }"
-                      v-model="firstName"
-                      @blur="touched.firstName = true"
-                      autocomplete="given-name"
-                      autocapitalize="words"
-                      placeholder="Jane"
-                      aria-describedby="first-name-hint"
-                    />
-                    <p id="first-name-hint" class="hint" :class="{ error: touched.firstName && !firstNameValid, ok: firstNameValid }">
-                      <i v-if="firstNameValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                      <i v-else-if="touched.firstName" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                      {{ touched.firstName && !firstNameValid ? 'Use letters only.' : 'Letters only.' }}
-                    </p>
-                  </div>
-                  <div class="form-field">
-                    <label for="last-name">Surname</label>
-                    <input
-                      id="last-name"
-                      class="input"
-                      :class="{ invalid: touched.lastName && !lastNameValid, valid: lastNameValid }"
-                      v-model="lastName"
-                      @blur="touched.lastName = true"
-                      autocomplete="family-name"
-                      autocapitalize="words"
-                      placeholder="Doe"
-                      aria-describedby="last-name-hint"
-                    />
-                    <p id="last-name-hint" class="hint" :class="{ error: touched.lastName && !lastNameValid, ok: lastNameValid }">
-                      <i v-if="lastNameValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                      <i v-else-if="touched.lastName" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                      {{ touched.lastName && !lastNameValid ? 'Use letters only.' : 'Letters only.' }}
-                    </p>
-                  </div>
-                </div>
-
                 <div class="form-field">
-                  <label for="email">Email</label>
+                  <label for="name">Name</label>
                   <input
-                    id="email"
+                    id="name"
                     class="input"
-                    :class="{ invalid: touched.email && !emailValid, valid: emailValid }"
-                    v-model="email"
-                    @blur="touched.email = true"
-                    type="email"
-                    inputmode="email"
-                    autocomplete="email"
-                    autocapitalize="off"
-                    spellcheck="false"
-                    placeholder="jane@example.com"
-                    aria-describedby="email-hint"
+                    :class="{ invalid: touched.name && !nameValid, valid: nameValid }"
+                    v-model="name"
+                    @blur="touched.name = true"
+                    autocomplete="name"
+                    autocapitalize="words"
+                    placeholder="Jane Doe"
+                    aria-describedby="name-hint"
                   />
-                  <p id="email-hint" class="hint" :class="{ error: touched.email && !emailValid, ok: emailValid }">
-                    <i v-if="emailValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                    <i v-else-if="touched.email" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                    {{ touched.email && !emailValid ? 'Enter an email like jane@example.com.' : 'For your booking details.' }}
+                  <p id="name-hint" class="hint" :class="{ error: touched.name && !nameValid, ok: nameValid }">
+                    <i v-if="nameValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <i v-else-if="touched.name" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    {{ touched.name && !nameValid ? 'Use letters only.' : 'Letters only.' }}
                   </p>
                 </div>
 
                 <div class="form-field">
-                  <label for="phone">Mobile number</label>
-                  <div class="phone-row">
-                    <!-- Country code picker: a real select laid over a small label that shows the flag and code -->
-                    <div class="dial">
-                      <span class="dial-face" aria-hidden="true">
-                        <span class="dial-flag">{{ chosenCountry.flag }}</span>
-                        +{{ chosenCountry.dial }}
-                        <i class="fa-solid fa-chevron-down"></i>
-                      </span>
-                      <select id="country" class="dial-select" v-model="country" aria-label="Country calling code">
-                        <option v-for="c in countries" :key="c.iso" :value="c.iso">
-                          {{ c.flag }} {{ c.name }} (+{{ c.dial }})
-                        </option>
-                      </select>
-                    </div>
-                    <input
-                      id="phone"
-                      class="input"
-                      :class="{ invalid: touched.phone && !phoneValid, valid: phoneValid }"
-                      v-model="phone"
-                      @blur="touched.phone = true"
-                      type="tel"
-                      inputmode="tel"
-                      autocomplete="tel-national"
-                      :placeholder="chosenCountry.example"
-                      aria-describedby="phone-hint"
-                    />
-                  </div>
+                  <label for="phone">Phone</label>
+                  <input
+                    id="phone"
+                    class="input"
+                    :class="{ invalid: touched.phone && !phoneValid, valid: phoneValid }"
+                    v-model="phone"
+                    @blur="touched.phone = true"
+                    type="tel"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    placeholder="971501234567"
+                    aria-describedby="phone-hint"
+                  />
                   <p id="phone-hint" class="hint" :class="{ error: touched.phone && !phoneValid, ok: phoneValid }">
                     <i v-if="phoneValid" class="fa-solid fa-circle-check" aria-hidden="true"></i>
                     <i v-else-if="touched.phone" class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                    {{ touched.phone && !phoneValid ? 'Numbers only: ' + phoneRule + '.' : chosenCountry.name + ': ' + phoneRule + '.' }}
+                    {{ touched.phone && !phoneValid ? 'Use numbers only.' : 'Numbers only.' }}
                   </p>
                 </div>
 
-                <!-- Always visible; only clickable when first name, surname, email and phone are valid -->
+                <!-- Always visible; only clickable when the name and the phone are valid -->
                 <button class="btn btn-primary checkout-btn" type="submit" :disabled="!canCheckout">
                   <template v-if="submitting"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending order…</template>
                   <template v-else>Checkout</template>
@@ -405,7 +346,6 @@
     <script src="vendor/vue.global.prod.js"></script>
     <script src="js/config.js"></script>
     <script src="js/api.js"></script>
-    <script src="js/countries.js"></script>
     <script src="js/validation.js"></script>
     <script src="js/app.js"></script>
   </body>
