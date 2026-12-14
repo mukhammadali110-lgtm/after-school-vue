@@ -1,4 +1,4 @@
-/* cart.css - the cart page: cart lines, checkout form, confirmation. */
+/* cart page */
 
 .cart-head h1 {
   margin: 36px 0 6px;
@@ -137,7 +137,7 @@
 .input.valid {
   border-color: var(--ok);
 }
-/* First name and surname side by side; stacked on narrow screens */
+/* form fields */
 .name-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -149,7 +149,7 @@
   width: 100%;
 }
 
-/* Phone: country code picker beside the number */
+/* phone field */
 .phone-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -180,7 +180,7 @@
   font-size: 11px;
   color: var(--ink-soft);
 }
-/* the real select covers the label, invisible, so taps open the native list */
+/* select on top of the label */
 .dial-select {
   position: absolute;
   inset: 0;

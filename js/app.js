@@ -1,32 +1,26 @@
-// app.js - the Vue.js app for the Afterbell after-school lessons shop.
-// Uses Vue 2.7.8 from a script tag (vendor/vue.min.js), as in the lectures,
-// so there is no build step.
-// API_BASE comes from config.js; the fetch functions come from api.js;
-// isValidName / isValidPhone come from validation.js.
+// vue app
 
-// The Vue instance: new Vue({ option object })
+// vue instance
 let webstore = new Vue({
-  // el: the DOM element where Vue mounts the app (<div id="app"> in index.html)
+  // mount on #app
   el: '#app',
 
-  // ---------------------------------------------------------------------------
-  // data: everything the page shows or remembers
-  // ---------------------------------------------------------------------------
+  // data
   data() {
     return {
-      page: 'lessons', // which page is showing: 'lessons' or 'cart'
+      page: 'lessons', // 'lessons' or 'cart'
 
-      lessons: [], // all lessons from GET /lessons (space goes down as we add to cart)
-      teachers: [], // all teachers from GET /teachers
-      cart: [], // one lesson id per place in the cart, e.g. ['id1', 'id1', 'id2']
+      lessons: [], // from GET /lessons
+      teachers: [], // from GET /teachers
+      cart: [], // lesson ids
 
-      status: 'loading', // 'loading', 'ready' or 'error'
+      status: 'loading', // loading, ready or error
       loadError: '',
-      slowServer: false, // true when the free Render server is still waking up
+      slowServer: false, // render server waking up
 
-      // Sorting
-      sortBy: 'topic', // 'topic', 'location', 'price' or 'space'
-      sortOrder: 'asc', // 'asc' or 'desc'
+      // sort
+      sortBy: 'topic', // topic, location, price or space
+      sortOrder: 'asc', // asc or desc
       sortOptions: [
         { value: 'topic', label: 'Subject' },
         { value: 'location', label: 'Location' },
@@ -34,34 +28,32 @@ let webstore = new Vue({
         { value: 'space', label: 'Space' }
       ],
 
-      // Search (done on the server)
+      // search
       searchText: '',
-      searchIds: null, // null = no search; otherwise the ids the server returned
+      searchIds: null, // null = no search
       searching: false,
       searchError: '',
       searchTimer: null,
 
-      // Teacher filter
-      teacherId: '', // '' = all teachers
-      teacherLessonIds: null, // ids of the chosen teacher's lessons
+      // teacher filter
+      teacherId: '', // '' = all
+      teacherLessonIds: null,
 
-      // Checkout form
+      // checkout form
       name: '',
       phone: '',
-      touched: { name: false, phone: false }, // only show errors after typing
+      touched: { name: false, phone: false }, // show errors after typing
       submitting: false,
       orderError: '',
-      confirmation: null, // filled in after a successful order
+      confirmation: null, // after the order
 
-      bump: false // makes the cart count bounce when a lesson is added
+      bump: false // cart count animation
     }
   },
 
-  // ---------------------------------------------------------------------------
-  // computed: values worked out from data, updated automatically
-  // ---------------------------------------------------------------------------
+  // computed
   computed: {
-    // Lessons after the search and teacher filters
+    // lessons after search and teacher filter
     visibleLessons() {
       let list = this.lessons
       if (this.searchIds !== null) {
@@ -73,20 +65,20 @@ let webstore = new Vue({
       return list
     },
 
-    // Visible lessons, sorted by the chosen attribute and order
+    // sorted lessons
     sortedLessons() {
       const key = this.sortBy
       const direction = this.sortOrder === 'asc' ? 1 : -1
-      // [...list] makes a copy so we never reorder the original array
+      // copy so the original is not changed
       return [...this.visibleLessons].sort((a, b) => {
         if (typeof a[key] === 'number') {
-          return (a[key] - b[key]) * direction // price and space are numbers
+          return (a[key] - b[key]) * direction // numbers
         }
-        return a[key].localeCompare(b[key]) * direction // topic and location are text
+        return a[key].localeCompare(b[key]) * direction // text
       })
     },
 
-    // The words on the two order buttons depend on what we sort by
+    // text on the order buttons
     orderLabels() {
       if (this.sortBy === 'price') return { asc: 'Lowest first', desc: 'Highest first' }
       if (this.sortBy === 'space') return { asc: 'Fewest first', desc: 'Most first' }
@@ -101,7 +93,7 @@ let webstore = new Vue({
       return this.cart.length
     },
 
-    // Group the cart into one line per lesson: [{ lesson, qty }]
+    // one line per lesson in the cart
     cartLines() {
       const lines = []
       for (const id of this.cart) {
@@ -126,42 +118,38 @@ let webstore = new Vue({
       return isValidPhone(this.phone)
     },
 
-    // Checkout is only clickable when the name and the phone number are valid
+    // checkout only when name and phone are ok
     canCheckout() {
       return this.nameValid && this.phoneValid && this.cartCount > 0 && !this.submitting
     },
 
-    // The cart button works on the cart page, or on the lessons page once something is in the cart
+    // cart button works when the cart has something
     cartButtonEnabled() {
       return this.page === 'cart' || this.cartCount > 0
     }
   },
 
-  // ---------------------------------------------------------------------------
-  // watch: run code when a value changes
-  // ---------------------------------------------------------------------------
+  // watch
   watch: {
-    // Search as the user types, but wait 300 ms after the last key press
+    // search 300ms after typing stops
     searchText() {
       clearTimeout(this.searchTimer)
       this.searchTimer = setTimeout(this.runSearch, 300)
     }
   },
 
-  // ---------------------------------------------------------------------------
-  // methods: functions the page calls (mostly from v-on / @click)
-  // ---------------------------------------------------------------------------
+  // methods
   methods: {
-    // CSS class that gives each subject its own icon colour, e.g. 'subject-maths'
+    // icon colour class for each subject
     subjectClass(lesson) {
       return 'subject-' + lesson.topic.toLowerCase()
     },
 
-    // Which star to draw in position n (1 to 5) for a rating like 4.5
+    // which star to show
     starClass(rating, n) {
-      if (rating >= n) return 'fa-solid fa-star' // full star
-      if (rating >= n - 0.5) return 'fa-solid fa-star-half-stroke' // half star
-      return 'fa-regular fa-star' // empty star
+      if (rating >= n) return 'fa-solid fa-star' // full
+      if (rating >= n - 0.5) return 'fa-solid fa-star-half-stroke' // half
+      return 'fa-regular fa-star' // empty
     },
 
     lessonById(id) {
@@ -177,7 +165,7 @@ let webstore = new Vue({
       return teacher.firstName[0] + teacher.lastName[0]
     },
 
-    // How many seat dots to draw: at least 5, at most 10
+    // number of seat dots (5 to 10)
     seatCount(lesson) {
       return Math.min(Math.max(lesson.space, 5), 10)
     },
@@ -191,11 +179,11 @@ let webstore = new Vue({
       return 'AED ' + value.toLocaleString('en-US')
     },
 
-    // GET the lessons and teachers when the page opens
+    // load lessons and teachers
     loadLessons() {
       this.status = 'loading'
       this.loadError = ''
-      // Render's free plan sleeps; tell the user if the first answer is slow
+      // render free plan can be slow
       const slowTimer = setTimeout(() => {
         this.slowServer = true
       }, 3000)
@@ -216,19 +204,19 @@ let webstore = new Vue({
         })
     },
 
-    // Add one place: one click = one space taken from the lesson
+    // add one place to the cart
     addToCart(lesson) {
-      if (lesson.space <= 0) return // button is disabled, but double-check
+      if (lesson.space <= 0) return // no spaces left
       lesson.space--
       this.cart.push(lesson._id)
-      // restart the bounce animation on the cart count
+      // restart the animation
       this.bump = false
       this.$nextTick(() => {
         this.bump = true
       })
     },
 
-    // Remove one place of a lesson: the space goes back to the lesson list
+    // remove one place and give the space back
     removeFromCart(lessonId) {
       const index = this.cart.lastIndexOf(lessonId)
       if (index === -1) return
@@ -236,30 +224,30 @@ let webstore = new Vue({
       this.lessonById(lessonId).space++
     },
 
-    // The one cart button switches between the two pages
+    // switch between lessons and cart
     toggleCart() {
       if (!this.cartButtonEnabled) return
       if (this.page === 'lessons') {
         this.page = 'cart'
       } else {
         this.page = 'lessons'
-        this.confirmation = null // hide the old confirmation next time
+        this.confirmation = null
       }
       window.scrollTo({ top: 0 })
     },
 
-    // Ask the server to search topic, location, price and space
+    // search on the server
     runSearch() {
       const text = this.searchText.trim()
       this.searchError = ''
       if (text === '') {
-        this.searchIds = null // empty search = show everything
+        this.searchIds = null // empty search = show all
         return
       }
       this.searching = true
       searchLessons(text)
         .then((results) => {
-          // ignore old answers if the user has typed something new since
+          // ignore old results
           if (text === this.searchText.trim()) {
             this.searchIds = results.map((lesson) => lesson._id)
           }
@@ -278,7 +266,7 @@ let webstore = new Vue({
       this.$refs.search.focus()
     },
 
-    // Show only the lessons one teacher teaches (GET /teachers/:id/lessons)
+    // show lessons of one teacher
     chooseTeacher(id) {
       if (id === '' || id === this.teacherId) {
         this.teacherId = ''
@@ -304,7 +292,7 @@ let webstore = new Vue({
       this.chooseTeacher('')
     },
 
-    // Checkout: POST the order, then PUT the new spaces for each lesson
+    // checkout: POST the order then PUT the spaces
     checkout() {
       this.touched = { name: true, phone: true }
       if (!this.canCheckout) return
@@ -312,7 +300,7 @@ let webstore = new Vue({
       this.submitting = true
       this.orderError = ''
 
-      const lines = this.cartLines // keep a copy before the cart is emptied
+      const lines = this.cartLines // copy before emptying the cart
       const order = {
         name: this.name.trim(),
         phone: this.phone.trim(),
@@ -321,8 +309,7 @@ let webstore = new Vue({
 
       saveOrder(order)
         .then((result) => {
-          // The order is saved. Now set each lesson's spaces on the server
-          // to the number left on this page (PUT can set any value).
+          // order saved, now update the spaces
           const updates = lines.map((line) =>
             updateLesson(line.lesson._id, { space: line.lesson.space })
           )
@@ -336,7 +323,7 @@ let webstore = new Vue({
             total: this.cartTotal,
             lines: lines.map((line) => ({ topic: line.lesson.topic, qty: line.qty }))
           }
-          // Start fresh
+          // reset
           this.cart = []
           this.name = ''
           this.phone = ''
@@ -351,7 +338,7 @@ let webstore = new Vue({
     }
   },
 
-  // created: runs automatically when the Vue instance is created
+  // runs when the app starts
   created: function () {
     this.loadLessons()
   }

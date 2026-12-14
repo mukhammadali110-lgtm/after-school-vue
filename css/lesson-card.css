@@ -1,4 +1,4 @@
-/* lesson-card.css - one card per lesson: icon, name, price, stars, seats. */
+/* lesson card */
 
 .lesson {
   display: flex;

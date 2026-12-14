@@ -1,38 +1,37 @@
-// api.js - every call to the REST API, all with fetch() and promises.
-// Each function returns a promise. The Vue app calls .then() on it.
+// all the fetch requests to the api
 
-// Shared helper: turn a fetch response into JSON, or throw a readable error.
+// turn the response into json or throw an error
 function readJson(response) {
   return response.json().then((data) => {
     if (!response.ok) {
-      // The server sends { error: "..." } when something is wrong.
+      // server sends { error }
       throw new Error(data.error || 'Request failed (' + response.status + ')')
     }
     return data
   })
 }
 
-// GET /lessons - all the lessons.
+// GET all lessons
 function fetchLessons() {
   return fetch(API_BASE + '/lessons').then(readJson)
 }
 
-// GET /search?q=... - the server searches topic, location, price and space.
+// search lessons on the server
 function searchLessons(text) {
   return fetch(API_BASE + '/search?q=' + encodeURIComponent(text)).then(readJson)
 }
 
-// GET /teachers - every teacher with the ids of the lessons they teach.
+// GET all teachers
 function fetchTeachers() {
   return fetch(API_BASE + '/teachers').then(readJson)
 }
 
-// GET /teachers/:id/lessons - one teacher and their lessons.
+// GET one teacher's lessons
 function fetchTeacherLessons(teacherId) {
   return fetch(API_BASE + '/teachers/' + teacherId + '/lessons').then(readJson)
 }
 
-// POST /orders - save a new order. order = { name, phone, items: [...] }
+// POST new order
 function saveOrder(order) {
   return fetch(API_BASE + '/orders', {
     method: 'POST',
@@ -41,7 +40,7 @@ function saveOrder(order) {
   }).then(readJson)
 }
 
-// PUT /lessons/:id - set any lesson fields, e.g. { space: 3 }.
+// PUT update a lesson
 function updateLesson(lessonId, changes) {
   return fetch(API_BASE + '/lessons/' + lessonId, {
     method: 'PUT',
