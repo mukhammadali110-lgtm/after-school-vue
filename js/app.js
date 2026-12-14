@@ -1,11 +1,14 @@
-// app.js - the Vue 3 app for the Afterbell after-school lessons shop.
-// Uses the global Vue build (vendor/vue.global.prod.js), so there is no build step.
+// app.js - the Vue.js app for the Afterbell after-school lessons shop.
+// Uses Vue 2.7.8 from a script tag (vendor/vue.min.js), as in the lectures,
+// so there is no build step.
 // API_BASE comes from config.js; the fetch functions come from api.js;
 // isValidName / isValidPhone come from validation.js.
 
-const { createApp } = Vue
+// The Vue instance: new Vue({ option object })
+let webstore = new Vue({
+  // el: the DOM element where Vue mounts the app (<div id="app"> in index.html)
+  el: '#app',
 
-createApp({
   // ---------------------------------------------------------------------------
   // data: everything the page shows or remembers
   // ---------------------------------------------------------------------------
@@ -348,8 +351,8 @@ createApp({
     }
   },
 
-  // Runs once when the app starts
-  mounted() {
+  // created: runs automatically when the Vue instance is created
+  created: function () {
     this.loadLessons()
   }
-}).mount('#app')
+})

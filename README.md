@@ -1,13 +1,13 @@
 # Afterbell – Vue.js front end (CST3144)
 
-A Vue 3 app where students and parents book after-school classes. It talks to the Express.js REST API on Render.
+A Vue.js app where students and parents book after-school classes. It talks to the Express.js REST API on Render.
 
 - Live app (GitHub Pages): https://mukhammadali110-lgtm.github.io/after-school-vue/
 - Back end: https://m00985921-after-school.onrender.com/lessons
 
 ## How it is built
 
-- **Vue 3 from a script tag** (`vendor/vue.global.prod.js`), no build step, so it runs straight from GitHub Pages.
+- **Vue 2.7.8 from a script tag** (`vendor/vue.min.js`, the version used in the lectures), no build step, so it runs straight from GitHub Pages.
 - **Rubik** font (Google Fonts link) and **Font Awesome** icons (cdnjs link) in `index.html`.
 - **fetch with promises only** (`js/api.js`). No axios, no XMLHttpRequest.
 
