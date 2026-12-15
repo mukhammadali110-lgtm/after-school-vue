@@ -69,7 +69,8 @@
                     ref="search"
                     type="search"
                     v-model="searchText"
-                    placeholder="Subject or place"
+                    v-on:keyup.enter="runSearch"
+                    placeholder="Type, then press Enter"
                     autocomplete="off"
                   />
                   <span v-if="searching" class="search-clear busy" aria-hidden="true">

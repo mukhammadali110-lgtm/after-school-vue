@@ -33,7 +33,7 @@ A Vue.js app where students and parents book after-school classes. It talks to t
 | Checkout on the cart page, disabled until the name and phone are valid | `canCheckout`, `isValidName`, `isValidPhone` |
 | Confirmation message | the "Order submitted" panel (`confirmation`) |
 | GET lessons / POST order / PUT spaces | `fetchLessons`, `saveOrder`, `updateLesson` in `js/api.js`, called in `loadLessons()` and `checkout()` |
-| Search on the server | `runSearch()` calls `GET /search?q=` (as you type, 300 ms after the last key) |
+| Search on the server | `runSearch()` calls `GET /search?q=` when the user presses Enter (`v-on:keyup.enter`) |
 | Teachers | the Teacher radio buttons call `GET /teachers/:id/lessons` |
 
 ## Run it locally

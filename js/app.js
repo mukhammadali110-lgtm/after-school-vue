@@ -33,7 +33,6 @@ let webstore = new Vue({
       searchIds: null, // null = no search
       searching: false,
       searchError: '',
-      searchTimer: null,
 
       // teacher filter
       teacherId: '', // '' = all
@@ -126,15 +125,6 @@ let webstore = new Vue({
     // cart button works when the cart has something
     cartButtonEnabled() {
       return this.page === 'cart' || this.cartCount > 0
-    }
-  },
-
-  // watch
-  watch: {
-    // search 300ms after typing stops
-    searchText() {
-      clearTimeout(this.searchTimer)
-      this.searchTimer = setTimeout(this.runSearch, 300)
     }
   },
 
@@ -247,10 +237,7 @@ let webstore = new Vue({
       this.searching = true
       searchLessons(text)
         .then((results) => {
-          // ignore old results
-          if (text === this.searchText.trim()) {
-            this.searchIds = results.map((lesson) => lesson._id)
-          }
+          this.searchIds = results.map((lesson) => lesson._id)
         })
         .catch((error) => {
           this.searchError = error.message
